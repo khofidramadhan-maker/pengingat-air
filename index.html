@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f9fc">
+  <meta name="description" content="HydroCare membantu Anda menjaga kebiasaan minum air setiap hari.">
+  <title>HydroCare — Daily Water Reminder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <section class="auth-screen" id="authScreen" aria-label="Autentikasi HydroCare">
+    <div class="auth-layout">
+      <div class="auth-intro">
+        <a class="brand auth-brand" href="#" aria-label="HydroCare">
+          <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+          <span class="brand-copy"><strong>hydrocare</strong><small>DAILY WATER REMINDER</small></span>
+        </a>
+        <div class="auth-intro-copy">
+          <span class="auth-overline"><i class="fa-solid fa-sparkles"></i> TEMAN SEHAT SETIAP HARI</span>
+          <h1>Stay Hydrated,<br>Stay Healthy.</h1>
+          <p>Bangun kebiasaan minum air yang lebih baik, satu tegukan setiap waktu.</p>
+        </div>
+        <div class="auth-illustration" aria-hidden="true">
+          <div class="auth-illustration-glow"></div>
+          <div class="auth-illustration-glass"><span></span><i class="fa-solid fa-droplet"></i></div>
+          <i class="fa-solid fa-droplet auth-drop auth-drop-one"></i>
+          <i class="fa-solid fa-droplet auth-drop auth-drop-two"></i>
+          <span class="auth-star auth-star-one">✦</span><span class="auth-star auth-star-two">✦</span>
+        </div>
+        <p class="auth-intro-foot"><i class="fa-solid fa-heart"></i> Rawat dirimu, mulai dari hal sederhana.</p>
+      </div>
+
+      <div class="auth-content">
+        <div class="auth-card">
+          <div class="auth-mobile-brand">
+            <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+            <span class="brand-copy"><strong>hydrocare</strong><small>DAILY WATER REMINDER</small></span>
+          </div>
+          <p class="auth-card-eyebrow">AKUN HYDROCARE</p>
+          <h2 id="authHeading">Selamat datang kembali</h2>
+          <p class="auth-card-subtitle" id="authSubtitle">Masuk untuk melanjutkan perjalanan hidrasi sehatmu.</p>
+
+          <div class="auth-tabs" role="tablist" aria-label="Pilih masuk atau daftar">
+            <button type="button" class="auth-tab active" role="tab" aria-selected="true" data-auth-mode="login">Masuk</button>
+            <button type="button" class="auth-tab" role="tab" aria-selected="false" data-auth-mode="register">Daftar</button>
+          </div>
+
+          <form id="loginForm" class="auth-form">
+            <label class="auth-field"><span>Email</span><span class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="loginEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></span></label>
+            <label class="auth-field"><span>Kata sandi</span><span class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="loginPassword" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required minlength="8"></span></label>
+            <button type="submit" class="button button-primary auth-submit">Masuk ke akun <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+
+          <form id="registerForm" class="auth-form" hidden>
+            <label class="auth-field"><span>Nama lengkap</span><span class="auth-input-wrap"><i class="fa-regular fa-user"></i><input id="registerName" type="text" placeholder="Nama lengkapmu" autocomplete="name" maxlength="45" required></span></label>
+            <label class="auth-field"><span>Email</span><span class="auth-input-wrap"><i class="fa-regular fa-envelope"></i><input id="registerEmail" type="email" placeholder="nama@email.com" autocomplete="email" required></span></label>
+            <label class="auth-field"><span>Kata sandi <small>(minimal 8 karakter)</small></span><span class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="registerPassword" type="password" placeholder="Buat kata sandi" autocomplete="new-password" minlength="8" maxlength="72" required></span></label>
+            <label class="auth-field"><span>Ulangi kata sandi</span><span class="auth-input-wrap"><i class="fa-solid fa-lock"></i><input id="confirmPassword" type="password" placeholder="Ketik ulang kata sandi" autocomplete="new-password" minlength="8" maxlength="72" required></span></label>
+            <button type="submit" class="button button-primary auth-submit">Buat akun gratis <i class="fa-solid fa-arrow-right"></i></button>
+          </form>
+
+          <p class="auth-feedback" id="authFeedback" aria-live="polite"></p>
+          <p class="auth-local-note"><i class="fa-solid fa-lock"></i> Akun dan data HydroCare tersimpan di server aplikasi.</p>
+        </div>
+        <p class="auth-copyright">© 2026 HydroCare <span>·</span> Stay hydrated, stay healthy.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="HydroCare dashboard">
+        <span class="brand-mark"><i class="fa-solid fa-droplet"></i></span>
+        <span class="brand-copy"><strong>hydrocare</strong><small>DAILY WATER REMINDER</small></span>
+      </a>
+
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="side-nav" aria-label="Navigasi utama">
+        <a class="nav-item active" href="#dashboard" data-section="dashboard"><i
+            class="fa-solid fa-grid-2"></i><span>Dashboard</span></a>
+        <a class="nav-item" href="#reminder" data-section="reminder"><i class="fa-regular fa-bell"></i><span>Pengingat MInum</span><span class="nav-dot"></span></a>
+        <a class="nav-item" href="#history" data-section="history"><i class="fa-solid fa-chart-simple"></i><span>Histori Minum</span></a>
+        <a class="nav-item" href="#education" data-section="education"><i class="fa-regular fa-heart"></i><span>Edukasi Kesehatan</span></a>
+        <a class="nav-item" href="#profile" data-section="profile"><i class="fa-regular fa-user"></i><span>Profil</span></a>
+      </nav>
+      <div class="nav-label tools-label">PREFERENSI</div>
+      <nav class="side-nav">
+        <a class="nav-item" href="#settings" data-section="settings"><i
+            class="fa-solid fa-gear"></i><span>Pengaturan</span></a>
+      </nav>
+
+      <div class="sidebar-tip">
+        <div class="tip-icon"><i class="fa-solid fa-sparkles"></i></div>
+        <strong>Langkah kecil,<br>hidup lebih sehat.</strong>
+        <p>Setiap tegukan membawamu lebih dekat ke target hari ini.</p>
+        <a href="#education" data-section="education">Jelajahi tips <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="tip-orb"></div>
+      </div>
+
+      <button class="sidebar-user" data-section="profile">
+        <span class="avatar avatar-small">A</span>
+        <span class="sidebar-user-copy"><strong id="sidebarName">Alya Putri</strong><small
+            id="sidebarEmail">Member HydroCare</small></span>
+        <i class="fa-solid fa-ellipsis"></i>
+      </button>
+      <button class="logout-button" id="logoutButton"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Keluar</span></button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="menuToggle" aria-label="Buka menu"><i
+            class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>HydroCare</span><i class="fa-solid fa-chevron-right"></i><strong
+            id="pageCrumb">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <div class="today-chip"><i class="fa-regular fa-calendar"></i><span id="todayDate"></span></div>
+          <button class="icon-button notification-button" aria-label="Notifikasi"><i
+              class="fa-regular fa-bell"></i><span></span></button>
+          <button class="top-profile" data-section="profile"><span class="avatar avatar-top">A</span><i
+              class="fa-solid fa-chevron-down"></i></button>
+        </div>
+      </header>
+
+      <section class="page-section active" id="dashboard">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow"><span class="status-pulse"></span> HARI YANG BAIK UNTUK TETAP TERHIDRASI</p>
+            <h1 id="greeting">Selamat pagi, Alya <span class="wave">✦</span></h1>
+            <p class="subtitle">Tubuh yang terhidrasi adalah awal dari hari yang lebih baik.</p>
+          </div>
+          <button class="button button-outline onboarding-trigger"><i class="fa-solid fa-user-pen"></i> Lengkapi
+            profil</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card hydration-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">PROGRES HARI INI</p>
+                <h2>Asupan air</h2>
+              </div>
+              <button class="more-button" aria-label="Pilihan lainnya"><i class="fa-solid fa-ellipsis"></i></button>
+            </div>
+            <div class="hydration-content">
+              <div class="water-visual" id="waterVisual" aria-label="Gelas dengan progres konsumsi air">
+                <div class="water-glass">
+                  <div class="water-fill" id="waterFill"><span class="water-wave"></span></div>
+                  <div class="glass-shine"></div>
+                  <span class="glass-mark mark-one"></span><span class="glass-mark mark-two"></span><span
+                    class="glass-mark mark-three"></span>
+                </div>
+                <span class="drop drop-one"><i class="fa-solid fa-droplet"></i></span>
+                <span class="drop drop-two"><i class="fa-solid fa-droplet"></i></span>
+                <span class="visual-spark spark-one">✦</span><span class="visual-spark spark-two">✦</span>
+                <div class="visual-caption"><i class="fa-solid fa-leaf"></i> Satu tegukan lebih dekat</div>
+              </div>
+              <div class="hydration-stats">
+                <div class="progress-label"><span>Target harian</span><span class="target-icon"><i
+                      class="fa-solid fa-bullseye"></i></span></div>
+                <div class="amount"><strong id="consumedAmount">1.200</strong><span>ml</span></div>
+                <p class="of-target">dari <strong id="targetAmount">2.000 ml</strong></p>
+                <div class="progress-track"><span id="progressBar"></span></div>
+                <div class="progress-foot"><strong id="progressPercent">60%</strong><span>target tercapai</span></div>
+                <div class="encouragement"><span class="encourage-icon"><i
+                      class="fa-solid fa-bolt"></i></span><span><strong>Terus semangat!</strong><small>Tinggal <b
+                        id="remainingAmount">800 ml</b> lagi hari ini.</small></span></div>
+                <button class="button button-primary add-water" id="addWater"><i class="fa-solid fa-plus"></i> Tambah
+                  air</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card target-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">KEBIASAAN BAIK</p>
+                <h2>Target harianmu</h2>
+              </div>
+              <span class="target-badge"><i class="fa-solid fa-sun"></i> Hari ini</span>
+            </div>
+            <div class="target-number"><strong id="targetLiters">2,0</strong><span>liter</span></div>
+            <p class="muted">Estimasi kebutuhan cairan harianmu</p>
+            <div class="mini-chart" aria-label="Grafik progres asupan air per waktu">
+              <div class="chart-y"><span>2L</span><span>1L</span><span>0</span></div>
+              <div class="chart-main">
+                <div class="chart-bars">
+                  <div class="bar-wrap"><span class="bar" style="--height:27%"></span><small>08</small></div>
+                  <div class="bar-wrap"><span class="bar" style="--height:52%"></span><small>10</small></div>
+                  <div class="bar-wrap"><span class="bar" style="--height:38%"></span><small>12</small></div>
+                  <div class="bar-wrap"><span class="bar bar-current" style="--height:73%"></span><small>14</small>
+                  </div>
+                  <div class="bar-wrap"><span class="bar bar-future" style="--height:93%"></span><small>16</small></div>
+                  <div class="bar-wrap"><span class="bar bar-future" style="--height:64%"></span><small>18</small></div>
+                  <div class="bar-wrap"><span class="bar bar-future" style="--height:43%"></span><small>20</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-legend"><span><i></i> Asupan air</span><span><i></i> Rencana</span></div>
+            <div class="target-note"><span class="note-check"><i
+                  class="fa-solid fa-check"></i></span><span><strong>Ritmemu bagus!</strong><small>Kamu konsisten minum
+                  sejak pagi.</small></span></div>
+          </article>
+
+          <article class="card routine-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">RUTINITAS HARI INI</p>
+                <h2>Waktunya minum</h2>
+              </div>
+              <a class="text-link" href="#reminder" data-section="reminder">Lihat semua <i
+                  class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            <div class="routine-list" id="dashboardSchedule">
+              <div class="routine-item done"><span class="routine-time">08.00</span><span class="routine-icon"><i
+                    class="fa-solid fa-check"></i></span><span class="routine-copy"><strong>Minum 250
+                    ml</strong><small>Segarkan pagi harimu</small></span><span class="routine-status">Selesai</span>
+              </div>
+              <div class="routine-item done"><span class="routine-time">10.00</span><span class="routine-icon"><i
+                    class="fa-solid fa-check"></i></span><span class="routine-copy"><strong>Minum 250
+                    ml</strong><small>Jaga fokus tetap optimal</small></span><span class="routine-status">Selesai</span>
+              </div>
+              <div class="routine-item next"><span class="routine-time">12.00</span><span class="routine-icon"><i
+                    class="fa-solid fa-droplet"></i></span><span class="routine-copy"><strong>Minum 250
+                    ml</strong><small>Waktunya isi ulang energi</small></span><span
+                  class="routine-status">Berikutnya</span></div>
+            </div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="insight-top"><span class="insight-icon"><i class="fa-solid fa-heart-pulse"></i></span><span
+                class="insight-tag">HYDRO INSIGHT</span><span class="insight-spark">✦</span></div>
+            <h2>Air yang cukup,<br>tubuh lebih tangguh.</h2>
+            <p>Menjaga hidrasi membantu tubuh berfungsi optimal, termasuk mendukung kesehatan ginjal dan saluran kemih.
+            </p>
+            <a href="#education" data-section="education">Baca tips kesehatan <i
+                class="fa-solid fa-arrow-right"></i></a>
+            <div class="insight-orbit orbit-a"></div>
+            <div class="insight-orbit orbit-b"></div>
+          </article>
+        </div>
+
+        <div class="bottom-summary">
+          <div class="summary-copy"><span class="summary-icon"><i
+                class="fa-solid fa-chart-line"></i></span><span><strong>Perjalanan hidrasi
+                mingguan</strong><small>Progress kamu makin konsisten. Pertahankan, ya!</small></span></div>
+          <div class="summary-metric"><strong>5 <small>/ 7 hari</small></strong><span>target tercapai</span></div>
+          <div class="week-dots" aria-label="5 dari 7 hari mencapai target"><i class="complete"></i><i
+              class="complete"></i><i class="complete"></i><i class="complete"></i><i
+              class="complete"></i><i></i><i></i></div>
+          <a class="summary-link" href="#history" data-section="history" aria-label="Lihat riwayat"><i
+              class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <footer class="footer">Dibuat dengan <i class="fa-solid fa-heart"></i> untuk hidup yang lebih sehat <span>© 2025
+            HydroCare</span></footer>
+      </section>
+
+      <section class="page-section" id="reminder">
+        <div class="page-title-row">
+          <div>
+            <p class="eyebrow">JADIKAN HIDRASI KEBIASAAN</p>
+            <h1>Water Reminder <span class="wave">✦</span></h1>
+            <p class="subtitle">Pengingat kecil untuk merawat dirimu sepanjang hari.</p>
+          </div>
+          <div class="reminder-toggle-card"><span class="toggle-icon"><i
+                class="fa-regular fa-bell"></i></span><span><strong>Pengingat aktif</strong><small
+                id="reminderStatus">Kamu akan diingatkan</small></span><label class="switch"><input id="reminderToggle"
+                type="checkbox" checked><span class="slider"></span></label></div>
+        </div>
+        <div class="reminder-grid">
+          <article class="card reminder-settings">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">SESUAIKAN RUTINMU</p>
+                <h2>Pengaturan pengingat</h2>
+              </div><span class="settings-round"><i class="fa-solid fa-sliders"></i></span>
+            </div>
+            <p class="muted settings-desc">Atur waktu yang paling nyaman untuk menerima pengingat minum.</p>
+            <div class="field-grid">
+              <label class="field"><span>Mulai mengingatkan</span><span class="input-wrap"><i
+                    class="fa-regular fa-sun"></i><input id="startTime" type="time" value="07:00"></span></label>
+              <label class="field"><span>Berhenti mengingatkan</span><span class="input-wrap"><i
+                    class="fa-regular fa-moon"></i><input id="endTime" type="time" value="21:00"></span></label>
+              <label class="field full-field"><span>Interval pengingat</span><span class="input-wrap"><i
+                    class="fa-regular fa-clock"></i><select id="interval">
+                    <option value="1">Setiap 1 jam</option>
+                    <option value="2" selected>Setiap 2 jam</option>
+                    <option value="3">Setiap 3 jam</option>
+                    <option value="4">Setiap 4 jam</option>
+                  </select><i class="fa-solid fa-chevron-down select-chevron"></i></span></label>
+            </div>
+            <div class="setting-hint"><i class="fa-regular fa-lightbulb"></i><span>Pengingat akan menyesuaikan dengan
+                jam tidur yang kamu atur.</span></div>
+            <button class="button button-primary save-reminder" id="saveReminder">Simpan pengaturan <i
+                class="fa-solid fa-arrow-right"></i></button>
+          </article>
+          <article class="card schedule-card">
+            <div class="card-heading">
+              <div>
+                <p class="card-kicker">RITME HIDRASIMU</p>
+                <h2>Jadwal minum</h2>
+              </div><span class="schedule-date"><i class="fa-regular fa-calendar"></i> Hari ini</span>
+            </div>
+            <p class="muted schedule-caption">Target 250 ml setiap pengingat</p>
+            <div class="timeline" id="timeline">
+              <div class="timeline-item completed"><span class="timeline-line"></span><span class="timeline-dot"><i
+                    class="fa-solid fa-check"></i></span><span class="timeline-time">07.00</span><span
+                  class="timeline-text"><strong>Mulai hari dengan segelas air</strong><small>250 ml ·
+                    Pagi</small></span><span class="timeline-done">Selesai</span></div>
+              <div class="timeline-item completed"><span class="timeline-line"></span><span class="timeline-dot"><i
+                    class="fa-solid fa-check"></i></span><span class="timeline-time">09.00</span><span
+                  class="timeline-text"><strong>Jaga tubuh tetap segar</strong><small>250 ml · Pagi</small></span><span
+                  class="timeline-done">Selesai</span></div>
+              <div class="timeline-item current"><span class="timeline-line"></span><span class="timeline-dot"><i
+                    class="fa-solid fa-droplet"></i></span><span class="timeline-time">11.00</span><span
+                  class="timeline-text"><strong>Waktunya minum air</strong><small>250 ml · Menjelang
+                    siang</small></span><span class="timeline-now">Berikutnya</span></div>
+              <div class="timeline-item"><span class="timeline-line"></span><span class="timeline-dot"></span><span
+                  class="timeline-time">13.00</span><span class="timeline-text"><strong>Temani istirahat
+                    siangmu</strong><small>250 ml · Siang</small></span></div>
+              <div class="timeline-item"><span class="timeline-line"></span><span class="timeline-dot"></span><span
+                  class="timeline-time">15.00</span><span class="timeline-text"><strong>Isi ulang
+                    energimu</strong><small>250 ml · Sore</small></span></div>
+              <div class="timeline-item"><span class="timeline-line"></span><span class="timeline-dot"></span><span
+                  class="timeline-time">17.00</span><span class="timeline-text"><strong>Segarkan tubuh setelah
+                    beraktivitas</strong><small>250 ml · Sore</small></span></div>
+              <div class="timeline-item"><span class="timeline-line"></span><span class="timeline-dot"></span><span
+                  class="timeline-time">19.00</span><span class="timeline-text"><strong>Jangan lupa minum setelah
+                    makan</strong><small>250 ml · Malam</small></span></div>
+              <div class="timeline-item"><span class="timeline-dot"></span><span class="timeline-time">21.00</span><span
+                  class="timeline-text"><strong>Tegukan terakhir sebelum istirahat</strong><small>250 ml ·
+                    Malam</small></span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="history">
+        <div class="page-title-row">
+          <div>
+            <p class="eyebrow">SETIAP TEGUKAN BERARTI</p>
+            <h1>Water History <span class="wave">✦</span></h1>
+            <p class="subtitle">Lihat progres hidrasi dan rayakan kebiasaan baikmu.</p>
+          </div><button class="button button-outline"><i class="fa-regular fa-calendar"></i> 7 hari terakhir <i
+              class="fa-solid fa-chevron-down"></i></button>
+        </div>
+        <div class="history-stats">
+          <article class="card history-stat"><span class="stat-icon blue"><i
+                class="fa-solid fa-droplet"></i></span><small>Rata-rata harian</small><strong>1.850
+              <em>ml</em></strong><span class="stat-change"><i class="fa-solid fa-arrow-trend-up"></i> 12% dari minggu
+              lalu</span></article>
+          <article class="card history-stat"><span class="stat-icon green"><i
+                class="fa-solid fa-bullseye"></i></span><small>Target tercapai</small><strong>5
+              <em>hari</em></strong><span class="stat-change green-text"><i class="fa-solid fa-circle-check"></i> Terus
+              pertahankan!</span></article>
+          <article class="card history-stat"><span class="stat-icon purple"><i
+                class="fa-solid fa-glass-water"></i></span><small>Total minggu ini</small><strong>12,9
+              <em>liter</em></strong><span class="stat-change"><i class="fa-regular fa-calendar"></i> 7 hari
+              terakhir</span></article>
+        </div>
+        <article class="card history-chart-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">RINGKASAN MINGGUAN</p>
+              <h2>Konsistensi hidrasi</h2>
+            </div><span class="chart-goal"><i class="fa-solid fa-bullseye"></i> Target <b id="historyTarget">2.000
+                ml</b></span>
+          </div>
+          <p class="muted">Asupan air harian dibandingkan dengan targetmu.</p>
+          <div class="history-chart">
+            <div class="history-y"><span>2.000</span><span>1.500</span><span>1.000</span><span>500</span><span>0</span>
+            </div>
+            <div class="history-chart-content">
+              <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="history-bars">
+                <div class="history-bar-group"><span class="history-bar" style="--h:82%"
+                    data-value="1.640 ml"></span><small>Sen</small></div>
+                <div class="history-bar-group"><span class="history-bar reached" style="--h:100%"
+                    data-value="2.050 ml"></span><small>Sel</small></div>
+                <div class="history-bar-group"><span class="history-bar" style="--h:90%"
+                    data-value="1.800 ml"></span><small>Rab</small></div>
+                <div class="history-bar-group"><span class="history-bar reached" style="--h:100%"
+                    data-value="2.200 ml"></span><small>Kam</small></div>
+                <div class="history-bar-group"><span class="history-bar reached" style="--h:100%"
+                    data-value="2.100 ml"></span><small>Jum</small></div>
+                <div class="history-bar-group"><span class="history-bar today-bar" style="--h:60%"
+                    data-value="1.200 ml"></span><small>Sab</small></div>
+                <div class="history-bar-group"><span class="history-bar future-bar" style="--h:22%"
+                    data-value="Belum"></span><small>Min</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="history-legend"><span><i class="legend-water"></i> Konsumsi air</span><span><i
+                class="legend-target"></i> Target tercapai</span><span><i class="legend-line"></i> Target harian</span>
+          </div>
+        </article>
+        <article class="card log-card">
+          <div class="card-heading">
+            <div>
+              <p class="card-kicker">CATATAN MINUM</p>
+              <h2 id="logDate">Hari ini</h2>
+            </div><span class="log-total"><strong id="historyConsumed">1.200 ml</strong><small>total hari
+                ini</small></span>
+          </div>
+          <div class="log-list" id="logList">
+            <div class="log-entry"><span class="log-drop"><i class="fa-solid fa-droplet"></i></span><span><strong>Air
+                  putih</strong><small>09.42 · 1 gelas</small></span><b>+250 ml</b></div>
+            <div class="log-entry"><span class="log-drop"><i class="fa-solid fa-droplet"></i></span><span><strong>Air
+                  putih</strong><small>11.15 · 1 gelas</small></span><b>+250 ml</b></div>
+            <div class="log-entry"><span class="log-drop"><i class="fa-solid fa-droplet"></i></span><span><strong>Air
+                  putih</strong><small>13.05 · 1 gelas</small></span><b>+250 ml</b></div>
+            <div class="log-entry"><span class="log-drop"><i class="fa-solid fa-droplet"></i></span><span><strong>Air
+                  putih</strong><small>14.20 · 1 gelas</small></span><b>+450 ml</b></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page-section" id="education">
+        <div class="page-title-row">
+          <div>
+            <p class="eyebrow">PENGETAHUAN UNTUK HIDUP LEBIH SEHAT</p>
+            <h1>Stay Healthy with HydroCare <span class="wave">✦</span></h1>
+            <p class="subtitle">Informasi ringan untuk membantu kamu merawat tubuh dari dalam.</p>
+          </div>
+        </div>
+        <div class="education-feature">
+          <div class="feature-copy"><span class="article-category">PANDUAN HIDRASI <i
+                class="fa-solid fa-sparkles"></i></span>
+            <h2>Kenali sinyal tubuh,<br>mulai dari segelas air.</h2>
+            <p>Hidrasi yang baik mendukung energi, konsentrasi, dan fungsi tubuh sehari-hari. Yuk, pahami kebiasaan
+              minum yang lebih sehat.</p><a href="#article-dehydration" class="button button-light">Mulai membaca <i
+                class="fa-solid fa-arrow-right"></i></a>
+          </div>
+          <div class="feature-art" aria-hidden="true">
+            <div class="feature-circle"></div>
+            <div class="feature-glass">
+              <div></div>
+            </div><i class="fa-solid fa-droplet feature-drop"></i><span class="feature-star">✦</span>
+          </div>
+        </div>
+        <div class="education-heading">
+          <div>
+            <p class="card-kicker">ARTIKEL PILIHAN</p>
+            <h2>Rawat tubuhmu dengan pengetahuan</h2>
+          </div><span class="muted">4 artikel</span>
+        </div>
+        <div class="article-grid">
+          <article class="card article-card" id="article-dehydration">
+            <div class="article-art art-dehydration">
+              <div class="sun-disc"></div>
+              <div class="art-glass"><i class="fa-solid fa-droplet"></i></div><span class="art-person"><i
+                  class="fa-solid fa-face-frown"></i></span><i class="fa-solid fa-droplet art-mini-drop"></i>
+            </div>
+            <div class="article-body"><span class="article-tag">HIDRASI</span>
+              <h3>Bahaya Dehidrasi yang Perlu Kamu Kenali</h3>
+              <p>Kenali tanda-tanda tubuh kekurangan cairan dan langkah sederhana untuk mengatasinya.</p><button
+                class="article-read" data-article="dehydration">Baca selengkapnya <i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+          <article class="card article-card">
+            <div class="article-art art-water">
+              <div class="art-sun"></div>
+              <div class="art-bottle"><span></span></div>
+              <div class="art-cup"><span></span></div>
+              <div class="art-leaf"><i class="fa-solid fa-leaf"></i></div>
+            </div>
+            <div class="article-body"><span class="article-tag">KEBIASAAN SEHAT</span>
+              <h3>Pentingnya Minum Air Putih Setiap Hari</h3>
+              <p>Temukan manfaat minum cukup air untuk energi, fokus, dan keseimbangan tubuh.</p><button
+                class="article-read" data-article="water">Baca selengkapnya <i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+          <article class="card article-card">
+            <div class="article-art art-kidney">
+              <div class="kidney-illustration"><i class="fa-solid fa-heart-pulse"></i><span></span><b></b></div><span
+                class="medical-label">GINJAL &amp; SALURAN KEMIH</span><i
+                class="fa-solid fa-sparkles medical-spark"></i>
+            </div>
+            <div class="article-body"><span class="article-tag">KESEHATAN GINJAL</span>
+              <h3>Mengenal Urolithiasis (Batu Saluran Kemih)</h3>
+              <p>Kenali apa itu batu saluran kemih dan faktor yang dapat meningkatkan risikonya.</p><button
+                class="article-read" data-article="urolithiasis">Baca selengkapnya <i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+          <article class="card article-card">
+            <div class="article-art art-kidney-tips">
+              <div class="kidney-pair"><i class="fa-solid fa-heart-pulse"></i><span></span></div><span
+                class="kidney-orbit orbit-one"></span><span class="kidney-orbit orbit-two"></span><span
+                class="kidney-label">CARE FOR YOURSELF</span>
+            </div>
+            <div class="article-body"><span class="article-tag">TIPS KESEHATAN</span>
+              <h3>Tips Sederhana Menjaga Kesehatan Ginjal</h3>
+              <p>Kebiasaan sehari-hari yang membantu kamu menjaga kesehatan ginjal dengan bijak.</p><button
+                class="article-read" data-article="kidney">Baca selengkapnya <i
+                  class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </article>
+        </div>
+        <p class="health-disclaimer"><i class="fa-solid fa-circle-info"></i> Artikel ini bersifat informatif dan bukan
+          pengganti saran, diagnosis, atau perawatan dari tenaga kesehatan.</p>
+      </section>
+
+      <section class="page-section" id="profile">
+        <div class="page-title-row">
+          <div>
+            <p class="eyebrow">KENALI KEBUTUHAN TUBUHMU</p>
+            <h1>My Profile <span class="wave">✦</span></h1>
+            <p class="subtitle">Informasi ini membantu HydroCare menyesuaikan target hidrasi untukmu.</p>
+          </div><button class="button button-primary" id="editProfile"><i class="fa-solid fa-pen"></i> Edit
+            profil</button>
+        </div>
+        <div class="profile-layout">
+          <article class="card profile-card">
+            <div class="profile-cover"></div>
+            <div class="profile-identity"><span class="avatar avatar-profile" id="profileAvatar">A</span>
+              <h2 id="profileName">Alya Putri</h2>
+              <p>Member sejak Juni 2025</p><span class="profile-badge"><i class="fa-solid fa-shield-heart"></i>
+                HydroCare member</span>
+            </div>
+            <div class="profile-divider"></div>
+            <div class="profile-target"><span class="target-icon large"><i
+                  class="fa-solid fa-droplet"></i></span><span><small>Target hidrasi harian</small><strong
+                  id="profileTarget">2.000 ml <em>(2,0 liter)</em></strong></span></div>
+          </article>
+          <div class="profile-details">
+            <article class="card details-card">
+              <div class="card-heading">
+                <div>
+                  <p class="card-kicker">INFORMASI PERSONAL</p>
+                  <h2>Data diri</h2>
+                </div><span class="details-icon"><i class="fa-regular fa-id-card"></i></span>
+              </div>
+              <div class="detail-grid">
+                <div class="detail-item"><small>Nama lengkap</small><strong id="detailName">Alya Putri</strong></div>
+                <div class="detail-item"><small>Jenis kelamin</small><strong id="detailGender">Perempuan</strong></div>
+                <div class="detail-item"><small>Usia</small><strong><span id="detailAge">25</span> tahun</strong></div>
+                <div class="detail-item"><small>Berat badan</small><strong><span id="detailWeight">60</span> kg</strong>
+                </div>
+                <div class="detail-item"><small>Aktivitas harian</small><strong id="detailActivity">Sedang</strong>
+                </div>
+              </div>
+            </article>
+            <article class="card details-card">
+              <div class="card-heading">
+                <div>
+                  <p class="card-kicker">RUTINITAS HARIAN</p>
+                  <h2>Jadwal istirahat</h2>
+                </div><span class="details-icon purple-bg"><i class="fa-regular fa-clock"></i></span>
+              </div>
+              <div class="sleep-times">
+                <div><span class="sleep-icon wake"><i class="fa-solid fa-sun"></i></span><span><small>Jam
+                      bangun</small><strong id="detailWake">06.00</strong></span></div><span
+                  class="sleep-divider"></span>
+                <div><span class="sleep-icon bed"><i class="fa-solid fa-moon"></i></span><span><small>Jam
+                      tidur</small><strong id="detailSleep">22.00</strong></span></div>
+              </div>
+              <div class="sleep-note"><i class="fa-regular fa-lightbulb"></i> Tubuhmu juga perlu waktu istirahat yang
+                cukup untuk tetap sehat.</div>
+            </article>
+          </div>
+        </div>
+        <article class="card calculator-card">
+          <div class="calculator-art"><span class="calculator-circle"></span><i
+              class="fa-solid fa-glass-water"></i><span class="calc-drop"><i class="fa-solid fa-droplet"></i></span>
+          </div>
+          <div class="calculator-content">
+            <p class="card-kicker">PERSONAL HYDRATION ESTIMATE</p>
+            <h2>Kalkulator kebutuhan air</h2>
+            <p class="muted">Estimasi kebutuhan cairan berdasarkan berat badan, usia, jenis kelamin, dan tingkat
+              aktivitasmu.</p>
+            <div class="calculator-result"><span><small>ESTIMASI PER HARI</small><strong id="calcMl">2.000
+                  <em>ml</em></strong></span><span class="result-divider"></span><span><small>DALAM LITER</small><strong
+                  id="calcLiter">2,0 <em>liter</em></strong></span><span
+                class="result-divider"></span><span><small>ACUAN</small><strong id="calcFormula">33
+                  <em>ml/kg</em></strong></span></div>
+            <div class="medical-note"><i class="fa-solid fa-circle-info"></i> Ini adalah estimasi umum (30–35 ml/kg).
+              Kebutuhan cairan dapat berubah karena aktivitas, cuaca, kondisi kesehatan, atau kondisi medis.
+              Konsultasikan dengan tenaga kesehatan untuk saran personal.</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="page-section" id="settings">
+        <div class="page-title-row">
+          <div>
+            <p class="eyebrow">PENGALAMAN YANG LEBIH PERSONAL</p>
+            <h1>Pengaturan <span class="wave">✦</span></h1>
+            <p class="subtitle">Atur HydroCare agar lebih nyaman untuk rutinitasmu.</p>
+          </div>
+        </div>
+        <article class="card settings-page-card">
+          <div class="settings-page-icon"><i class="fa-solid fa-bell"></i></div>
+          <div>
+            <h2>Pengingat minum</h2>
+            <p>Atur jadwal dan interval notifikasi hidrasi.</p>
+          </div><a href="#reminder" data-section="reminder" class="button button-outline">Atur pengingat <i
+              class="fa-solid fa-arrow-right"></i></a>
+        </article>
+        <article class="card settings-page-card">
+          <div class="settings-page-icon mint"><i class="fa-solid fa-user-pen"></i></div>
+          <div>
+            <h2>Profil dan target air</h2>
+            <p>Perbarui informasi tubuh untuk estimasi target yang sesuai.</p>
+          </div><button class="button button-outline onboarding-trigger">Edit profil <i
+              class="fa-solid fa-arrow-right"></i></button>
+        </article>
+        <article class="card settings-page-card">
+          <div class="settings-page-icon lavender"><i class="fa-regular fa-heart"></i></div>
+          <div>
+            <h2>Informasi kesehatan</h2>
+            <p>Baca panduan dan tips menjaga hidrasi serta kesehatan ginjal.</p>
+          </div><a href="#education" data-section="education" class="button button-outline">Lihat artikel <i
+              class="fa-solid fa-arrow-right"></i></a>
+        </article>
+        <p class="settings-footnote"><i class="fa-solid fa-lock"></i> Data profil tersimpan di database HydroCare.</p>
+      </section>
+
+      <nav class="bottom-nav" aria-label="Navigasi mobile">
+        <a class="bottom-nav-item active" href="#dashboard" data-section="dashboard"><i
+            class="fa-solid fa-grid-2"></i><span>Home</span></a>
+        <a class="bottom-nav-item" href="#reminder" data-section="reminder"><i
+            class="fa-regular fa-bell"></i><span>Reminder</span></a>
+        <a class="bottom-nav-item" href="#history" data-section="history"><i
+            class="fa-solid fa-chart-simple"></i><span>History</span></a>
+        <a class="bottom-nav-item" href="#education" data-section="education"><i
+            class="fa-regular fa-heart"></i><span>Edukasi</span></a>
+        <a class="bottom-nav-item" href="#profile" data-section="profile"><i
+            class="fa-regular fa-user"></i><span>Profil</span></a>
+      </nav>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="profileModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-brand"><span class="brand-mark"><i class="fa-solid fa-droplet"></i></span><span>STAY HYDRATED,
+          STAY HEALTHY.</span></div>
+      <h2 id="modalTitle">Welcome to HydroCare</h2>
+      <p class="modal-intro">Teman hidrasi harianmu. Jaga tubuh tetap segar dengan kebiasaan minum yang lebih teratur.
+      </p>
+      <form id="profileForm">
+        <label class="field"><span>Nama lengkap</span><input id="nameInput" type="text" placeholder="Contoh: Alya Putri"
+            required maxlength="45"></label>
+        <div class="field-grid">
+          <label class="field"><span>Jenis kelamin</span><select id="genderInput" required>
+              <option value="Perempuan">Perempuan</option>
+              <option value="Laki-laki">Laki-laki</option>
+            </select></label>
+          <label class="field"><span>Usia (tahun)</span><input id="ageInput" type="number" min="13" max="110" value="25"
+              required></label>
+          <label class="field"><span>Berat badan (kg)</span><input id="weightInput" type="number" min="25" max="250"
+              value="60" required></label>
+          <label class="field"><span>Aktivitas harian</span><select id="activityInput">
+              <option>Rendah</option>
+              <option selected>Sedang</option>
+              <option>Tinggi</option>
+            </select></label>
+          <label class="field"><span>Jam bangun</span><input id="wakeInput" type="time" value="06:00" required></label>
+          <label class="field"><span>Jam tidur</span><input id="sleepInput" type="time" value="22:00" required></label>
+        </div>
+        <div class="modal-estimate"><span><i class="fa-solid fa-droplet"></i> Estimasi kebutuhanmu</span><strong
+            id="modalEstimate">1.980 ml / hari</strong></div>
+        <p class="form-error" id="formError" aria-live="polite"></p>
+        <button type="submit" class="button button-primary modal-submit">Mulai HydroCare <i
+            class="fa-solid fa-arrow-right"></i></button>
+      </form>
+      <p class="modal-disclaimer">Estimasi awal menggunakan acuan 30–35 ml/kg dan bukan saran medis.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"><i class="fa-solid fa-circle-check"></i><span></span></div>
+  <script src="script.js"></script>
+</body>
+
+</html>
